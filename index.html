@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090d16" />
+<title>Create Your Resume | Sureshkumar Avula 8D Studio</title>
+<style>
+  :root {
+    --accent: #2563eb;
+    --accent-2: #7c3aed;
+    --soft: #eff6ff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --paper: #ffffff;
+    --line: #94a3b8;
+    --font: "Segoe UI", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: #f8fafc;
+    background: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #090d16 55%, #172554 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 8D Particle Layer */
+  #fxLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 95;
+  }
+
+  .fx-burst {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: burstAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes burstAnim {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4); }
+  }
+
+  /* Top Header */
+  .top-banner {
+    text-align: center;
+    padding: 14px 12px 10px;
+    background: rgba(9, 13, 22, 0.85);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .top-banner h1 {
+    margin: 0;
+    font-size: clamp(20px, 3.5vw, 30px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.6px;
+  }
+
+  .top-banner p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  /* Wizard Container */
+  .wizard-wrap {
+    max-width: 960px;
+    margin: 18px auto 30px;
+    padding: 0 12px;
+    perspective: 2000px;
+  }
+
+  /* Step Progress Bar */
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .step-pill {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .step-pill.active {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .step-pill.done {
+    background: #064e3b;
+    color: #a7f3d0;
+    border-color: #10b981;
+  }
+
+  /* Slide Card with Heavy 8D Animations */
+  .slide-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+    border: 2px solid #38bdf8;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.2);
+    transform-style: preserve-3d;
+  }
+
+  .anim-1 { animation: slideFlip3D 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+  .anim-2 { animation: slideZoomVortex 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+  .anim-3 { animation: slideCubeSwing 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+  .anim-4 { animation: slideRiseGlow 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  @keyframes slideFlip3D {
+    0% { opacity: 0; transform: rotateY(-35deg) translateZ(-120px) scale(0.9); }
+    100% { opacity: 1; transform: rotateY(0deg) translateZ(0) scale(1); }
+  }
+
+  @keyframes slideZoomVortex {
+    0% { opacity: 0; transform: scale(0.75) rotate(-4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes slideCubeSwing {
+    0% { opacity: 0; transform: rotateX(28deg) translateY(40px); }
+    100% { opacity: 1; transform: rotateX(0deg) translateY(0); }
+  }
+
+  @keyframes slideRiseGlow {
+    0% { opacity: 0; transform: translateX(55px) skewX(-4deg); }
+    100% { opacity: 1; transform: translateX(0) skewX(0deg); }
+  }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .slide-header h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #38bdf8;
+  }
+
+  .slide-badge {
+    background: rgba(124, 58, 237, 0.3);
+    border: 1px solid #a855f7;
+    color: #e9d5ff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* 50 Predefined Templates Picker Box */
+  .tpl-box {
+    background: rgba(2, 6, 23, 0.75);
+    border: 1.5px solid #6366f1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .tpl-box-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .tpl-box label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #a5b4fc;
+  }
+
+  .tpl-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #4f46e5;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  /* Form Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .form-input,
+  .form-textarea {
+    background: #0f172a;
+    color: #ffffff;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+
+  .form-textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  /* Photo Preview in Slide */
+  .photo-upload-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px dashed #38bdf8;
+  }
+
+  .photo-thumb {
+    width: 78px;
+    height: 90px;
+    border-radius: 8px;
+    border: 2px solid #38bdf8;
+    object-fit: cover;
+    background: #1e293b;
+  }
+
+  /* Navigation Buttons */
+  .slide-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-prev {
+    background: #334155;
+    color: #f8fafc;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+  }
+
+  .btn-color {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #ffffff;
+  }
+
+  .btn-bw {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1.5px solid #94a3b8;
+  }
+
+  /* Mandatory Slide Copyright Footer */
+  .slide-copyright {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(56, 189, 248, 0.4);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .slide-copyright .copy-main {
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 0.4px;
+  }
+
+  .slide-copyright .copy-sub {
+    font-weight: 700;
+    color: #c084fc;
+    font-size: 11.5px;
+  }
+
+  /* Live A4 Resume Preview Section */
+  .preview-controls {
+    max-width: 210mm;
+    margin: 0 auto 10px;
+    padding: 10px 14px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .a4-stage {
+    padding: 6px 10px 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .a4-sheet {
+    width: 210mm;
+    min-height: 296mm;
+    max-width: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 9mm 11mm;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 11px;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    background: var(--soft);
+    margin-bottom: 8px;
+  }
+
+  .res-name {
+    margin: 0 0 3px;
+    font-size: 21pt;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .res-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .res-meta {
+    font-size: 9pt;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .res-photo {
+    width: 96px;
+    height: 112px;
+    border-radius: 7px;
+    border: 2px solid var(--accent);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .res-sec {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border: 1.3px solid var(--line);
+    border-radius: 7px;
+    background: #ffffff;
+  }
+
+  .res-sec h3 {
+    margin: 0 0 5px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--accent);
+    font-size: 10.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .res-sec-body {
+    font-size: 9.5pt;
+    line-height: 1.4;
+    white-space: pre-line;
+  }
+
+  .res-sign-row {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1.3px solid var(--line);
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 9.2pt;
+  }
+
+  .res-sig-script {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 18pt;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .res-sig-line {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 2px;
+    font-weight: 700;
+    min-width: 155px;
+    text-align: center;
+  }
+
+  .res-footer-brand {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1.5px solid var(--accent);
+    text-align: center;
+    font-size: 8.8pt;
+    line-height: 1.4;
+  }
+
+  .res-footer-brand strong {
+    color: var(--accent);
+    display: block;
+  }
+
+  .res-footer-brand span {
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Save Filename Modal */
+  .save-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .save-modal.open {
+    display: flex;
+  }
+
+  .save-card {
+    width: min(460px, 100%);
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.45);
+  }
+
+  .file-tag {
+    background: #020617;
+    border: 1px dashed #38bdf8;
+    color: #7dd3fc;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    word-break: break-all;
+  }
+
+  /* B/W Print Mode */
+  body.bw-mode,
+  body.bw-mode .a4-sheet,
+  body.bw-mode .a4-sheet * {
+    filter: grayscale(100%) !important;
+  }
+
+  body.bw-mode .a4-sheet {
+    --accent: #000000 !important;
+    --soft: #ffffff !important;
+    --ink: #000000 !important;
+    --muted: #222222 !important;
+    --line: #000000 !important;
+  }
+
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .res-header { flex-direction: column-reverse; text-align: center; }
+    .res-sign-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 6.5mm 7.5mm;
+  }
+
+  @media print {
+    body { background: #ffffff !important; }
+    .top-banner,
+    .wizard-wrap,
+    .preview-controls,
+    .save-modal,
+    #fxLayer {
+      display: none !important;
+    }
+    .a4-stage { padding: 0 !important; }
+    .a4-sheet {
+      width: 100% !important;
+      min-height: auto !important;
+      border: 1.5px solid #000000 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 6mm 7mm !important;
+    }
+    .res-sec, .res-header, .res-sign-row, .res-footer-brand {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="fxLayer"></div>
+
+<header class="top-banner">
+  <h1>CREATE YOUR RESUME WITH SURESHKUMAR AVULA</h1>
+  <p>Step-by-Step 8D Interactive Builder · 50 Predefined Templates per Slide · Colour &amp; B/W A4 PDF</p>
+</header>
+
+<main class="wizard-wrap">
+  <!-- Step Navigation Pills -->
+  <div class="step-bar" id="stepBar"></div>
+
+  <!-- Active Animated Slide -->
+  <section class="slide-card anim-1" id="slideCard">
+    <div class="slide-header">
+      <h2 id="slideTitle">Step 1: Personal Details</h2>
+      <span class="slide-badge" id="slideCounter">Slide 1 of 7</span>
+    </div>
+
+    <!-- 50 Predefined Templates Selector for Current Slide -->
+    <div class="tpl-box" id="tplBoxWrap">
+      <div class="tpl-box-top">
+        <label for="slideTemplateSelect" id="tplLabel">Choose from 50 Predefined Templates (Auto-Fills Below):</label>
+      </div>
+      <select id="slideTemplateSelect" class="tpl-select"></select>
+    </div>
+
+    <!-- Dynamic Step Form Area -->
+    <div id="slideFieldsArea"></div>
+
+    <!-- Slide Prev / Next Buttons -->
+    <div class="slide-nav">
+      <button type="button" class="btn btn-prev" id="prevBtn">← Previous Slide</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-color" id="quickColorBtn" style="display:none;">Print Colour PDF</button>
+        <button type="button" class="btn btn-bw" id="quickBwBtn" style="display:none;">Print B/W PDF</button>
+        <button type="button" class="btn btn-next" id="nextBtn">Next Slide →</button>
+      </div>
+    </div>
+
+    <!-- Mandatory Copyright & Powered By on Every Slide -->
+    <footer class="slide-copyright">
+      <div class="copy-main">copyright@Sureshkumar Avula</div>
+      <div class="copy-sub">Powered by Sureshkumar Avula</div>
+    </footer>
+  </section>
+</main>
+
+<!-- Live A4 Preview Controls -->
+<div class="preview-controls">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <strong style="font-size:13px;color:#38bdf8;">Live A4 Preview</strong>
+    <label style="font-size:12px;">Theme Color:
+      <input type="color" id="accentColorInput" value="#2563eb" style="vertical-align:middle;cursor:pointer;" />
+    </label>
+    <select id="fontPicker" class="tpl-select" style="width:auto;padding:4px 8px;font-size:12px;">
+      <option value='"Segoe UI", Arial, sans-serif'>Segoe UI (Clean ATS)</option>
+      <option value='Georgia, serif'>Georgia (Classic Executive)</option>
+      <option value='"Trebuchet MS", sans-serif'>Trebuchet MS (Modern)</option>
+      <option value='"Times New Roman", serif'>Times New Roman (Formal)</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="btn btn-color" id="bottomColorPdf">Colour PDF</button>
+    <button type="button" class="btn btn-bw" id="bottomBwPdf">B/W PDF</button>
+  </div>
+</div>
+
+<!-- Live A4 Resume Sheet -->
+<section class="a4-stage">
+  <article class="a4-sheet" id="a4Sheet">
+    <div>
+      <!-- Header -->
+      <div class="res-header">
+        <div>
+          <h1 class="res-name" id="pvName">YOUR FULL NAME</h1>
+          <div class="res-title" id="pvRole">Target Job Role / Professional Title</div>
+          <div class="res-meta" id="pvContact">
+            Phone: +91 98765 43210 | Email: yourname@email.com<br />
+            Location: Hyderabad, India | LinkedIn: linkedin.com/in/yourprofile
+          </div>
+        </div>
+        <img id="pvPhoto" class="res-photo" alt="Candidate Photo" />
+      </div>
+
+      <!-- Career Objective -->
+      <div class="res-sec">
+        <h3>Career Objective</h3>
+        <div class="res-sec-body" id="pvSummary">Results-driven professional seeking a challenging role to contribute technical expertise, problem-solving abilities, and continuous growth.</div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="res-sec">
+        <h3>Work Experience</h3>
+        <div class="res-sec-body" id="pvExperience">• Role Title – Organization Name (2023 – Present)
+  Delivered key projects, improved workflow efficiency, and collaborated across cross-functional teams.</div>
+      </div>
+
+      <!-- Education -->
+      <div class="res-sec">
+        <h3>Education</h3>
+        <div class="res-sec-body" id="pvEducation">• Bachelor's Degree – University / College Name (Year) – Percentage / CGPA
+• Higher Secondary (10+2) – Board / College Name (Year)</div>
+      </div>
+
+      <!-- Skills -->
+      <div class="res-sec">
+        <h3>Core Skills</h3>
+        <div class="res-sec-body" id="pvSkills">• Technical Skills: MS Office, Data Analysis, Communication, Project Management
+• Soft Skills: Leadership, Teamwork, Time Management, Adaptability</div>
+      </div>
+
+      <!-- Projects & Certifications -->
+      <div class="res-sec">
+        <h3>Projects &amp; Certifications</h3>
+        <div class="res-sec-body" id="pvProjects">• Capstone Project: Designed and implemented a practical solution improving operational accuracy.
+• Certified in Professional Excellence &amp; Digital Productivity.</div>
+      </div>
+
+      <!-- Optional User Custom Section (Heading + Matter) -->
+      <div class="res-sec" id="pvCustomSec" style="display:none;">
+        <h3 id="pvCustomHeading">Additional Information</h3>
+        <div class="res-sec-body" id="pvCustomMatter"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Declaration, Place, Date & User Signature -->
+      <div class="res-sign-row">
+        <div>
+          <div><strong>Declaration:</strong> I hereby declare that the above information is true to the best of my knowledge.</div>
+          <div style="margin-top:4px;"><strong>Place:</strong> <span id="pvPlace">Your City</span> &nbsp;|&nbsp; <strong>Date:</strong> <span id="pvDate">06-12-2026</span></div>
+        </div>
+        <div>
+          <div class="res-sig-script" id="pvSignScript">Your Signature</div>
+          <div class="res-sig-line" id="pvSignName">(YOUR FULL NAME)</div>
+        </div>
+      </div>
+
+      <!-- Mandatory Footer on PDF -->
+      <div class="res-footer-brand">
+        <strong>copyright@Sureshkumar Avula</strong>
+        <span>Powered by Sureshkumar Avula</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PDF File Name Modal -->
+<div class="save-modal" id="saveModal">
+  <div class="save-card">
+    <h3 style="margin:0 0 6px;color:#38bdf8;">Ready to Save Your A4 PDF</h3>
+    <p style="margin:0;font-size:12px;color:#cbd5e1;">Generated File Name (User Name + ddmmyyyy:HH:MM:SS):</p>
+    <div class="file-tag" id="modalFileName">Your_Name_06122026:07:26:00</div>
+    <p style="margin:0 0 12px;font-size:11.5px;color:#a5b4fc;">Select "Save as PDF" in the print dialog and paste the file name above.</p>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button type="button" class="btn btn-color" id="confirmPrintBtn">Proceed to Print / Save PDF</button>
+      <button type="button" class="btn btn-prev" id="closeModalBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="210" viewBox="0 0 180 210">' +
+    '<rect width="180" height="210" fill="#e2e8f0"/>' +
+    '<circle cx="90" cy="72" r="34" fill="#64748b"/>' +
+    '<path d="M30 190c0-36 27-60 60-60s60 24 60 60" fill="#475569"/>' +
+    '<text x="90" y="202" font-family="Arial" font-size="11" fill="#1e293b" text-anchor="middle">YOUR PHOTO</text>' +
+    '</svg>'
+  );
+
+  // User State
+  const state = {
+    step: 0,
+    fullName: "",
+    role: "",
+    phone: "",
+    email: "",
+    location: "",
+    linkedin: "",
+    summary: "",
+    education: "",
+    experience: "",
+    skills: "",
+    projects: "",
+    photo: DEFAULT_AVATAR,
+    customHeading: "",
+    customMatter: "",
+    signatureText: "",
+    place: "",
+    date: new Date().toLocaleDateString("en-GB").replace(/\//g, "-")
+  };
+
+  // Generate 50 Predefined Templates for Each Category
+  const roles50 = [
+    "Software Engineer / Full Stack Developer", "AI & Machine Learning Engineer", "Data Analyst / Business Intelligence Specialist",
+    "School Teacher / Academic Educator", "Computer Science & IT Faculty", "Digital Marketing & SEO Specialist",
+    "Banking & Financial Operations Executive", "HR Recruiter & Talent Acquisition Specialist", "Project Manager / Scrum Master",
+    "Web Designer & UI/UX Developer", "Python Automation & QA Engineer", "Civil Engineer / Site Supervisor",
+    "Mechanical Design Engineer", "Electrical & Electronics Engineer", "Accountant & GST Tax Consultant",
+    "Customer Success & Operations Lead", "Sales & Business Development Manager", "Content Writer & Copywriter",
+    "Graphic Designer & Video Editor", "Cybersecurity & Network Administrator", "Cloud Architect (AWS / Azure)",
+    "Mobile App Developer (Android / iOS)", "Database Administrator (SQL / Oracle)", "Healthcare & Clinical Coordinator",
+    "Pharmacist & Medical Representative", "Supply Chain & Logistics Coordinator", "E-Commerce Store Manager",
+    "Legal Advisor & Compliance Officer", "Public Relations & Brand Strategist", "Administrative & Office Coordinator",
+    "Government Exam Mentor / Faculty", "Mathematics & Aptitude Trainer", "English Communication Trainer",
+    "DevOps & CI/CD Engineer", "Embedded Systems Engineer", "Quality Assurance Manual & Automation Tester",
+    "Financial Analyst & Investment Advisor", "Retail Store Operations Manager", "Hospitality & Front Office Executive",
+    "Event Planner & Coordinator", "Social Media Manager", "Video Producer & Motion Designer",
+    "Research Analyst", "SAP Functional Consultant", "ERP Implementation Specialist",
+    "Technical Support Engineer", "System Administrator", "Product Manager",
+    "Entrepreneur / Startup Founder", "Fresh Graduate / Management Trainee"
+  ];
+
+  function build50Templates(type) {
+    const list = [];
+    for (let i = 0; i < 50; i++) {
+      const r = roles50[i];
+      if (type === "role") {
+        list.push({ label: `${i + 1}. ${r}`, value: r });
+      } else if (type === "summary") {
+        list.push({
+          label: `${i + 1}. ${r} – Professional Summary`,
+          value: `Dedicated and detail-oriented ${r} with strong analytical, communication, and execution skills. Proven ability to deliver high-quality outcomes, streamline workflows, and collaborate effectively in fast-paced environments.`
+        });
+      } else if (type === "education") {
+        const degrees = [
+          "B.Tech / B.E. in Computer Science & Engineering – First Class with Distinction",
+          "B.Sc. in Mathematics, Physics & Computer Science – First Division",
+          "Master of Business Administration (MBA) in Finance & Marketing",
+          "Master of Computer Applications (MCA) – First Class",
+          "B.Com (Computers) & Accounting Specialization",
+          "Bachelor of Education (B.Ed.) & Subject Specialization",
+          "Diploma in Engineering & Technical Studies",
+          "B.A. in English Literature & Communication",
+          "M.Sc. in Data Science & Analytics",
+          "Higher Secondary (10+2) & Secondary School Certificate (10th)"
+        ];
+        const base = degrees[i % degrees.length];
+        list.push({
+          label: `${i + 1}. ${base.split("–")[0].trim()} (Template #${i + 1})`,
+          value: `• ${base} – University / Board Name (2020 – 2024)\n• Intermediate / Class XII – State / CBSE Board (2018 – 2020) – 85%\n• Secondary School (Class X) – High School Name (2018) – 88%`
+        });
+      } else if (type === "experience") {
+        list.push({
+          label: `${i + 1}. ${r} – Experience Format`,
+          value: `• ${r} – Leading Organization Pvt. Ltd. (2023 – Present)\n  - Spearheaded daily operations, project delivery, and quality benchmarks.\n  - Collaborated with cross-functional teams to improve productivity by 25%.\n• Associate / Trainee – Core Enterprise Solutions (2021 – 2023)\n  - Managed documentation, client reporting, and process automation tasks.`
+        });
+      } else if (type === "skills") {
+        list.push({
+          label: `${i + 1}. ${r} – Core Skill Set`,
+          value: `• Domain Expertise: ${r}, Strategic Planning, Process Optimization\n• Technical Tools: MS Excel, Word, PowerPoint, Google Workspace, Cloud Tools\n• Interpersonal Skills: Leadership, Team Collaboration, Problem Solving, Time Management`
+        });
+      } else if (type === "projects") {
+        list.push({
+          label: `${i + 1}. ${r} – Project & Certification`,
+          value: `• Key Project (${r}): Designed, tested, and deployed an end-to-end solution improving accuracy and turnaround time.\n• Certification: Certified Professional in ${r.split("/")[0].trim()} & Modern Workplace Tools.`
+        });
+      }
+    }
+    return list;
+  }
+
+  const stepConfigs = [
+    {
+      pill: "1. Personal Info",
+      title: "Step 1: Enter Your Personal & Contact Details",
+      tplType: "role",
+      tplLabel: "Select Your Target Role (50 Predefined Role Templates):",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input class="form-input" id="inFullName" placeholder="e.g., Rahul Sharma" value="${esc(state.fullName)}" />
+          </div>
+          <div class="form-group">
+            <label>Professional Title / Target Role *</label>
+            <input class="form-input" id="inRole" placeholder="e.g., Software Engineer" value="${esc(state.role)}" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input class="form-input" id="inPhone" placeholder="e.g., +91 98765 43210" value="${esc(state.phone)}" />
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input class="form-input" id="inEmail" placeholder="e.g., rahul@email.com" value="${esc(state.email)}" />
+          </div>
+          <div class="form-group">
+            <label>City &amp; State *</label>
+            <input class="form-input" id="inLocation" placeholder="e.g., Hyderabad, Telangana" value="${esc(state.location)}" />
+          </div>
+          <div class="form-group">
+            <label>LinkedIn / Portfolio URL</label>
+            <input class="form-input" id="inLinkedin" placeholder="e.g., linkedin.com/in/rahul" value="${esc(state.linkedin)}" />
+          </div>
+        </div>
+      `,
+      bind: () => {
+        bindVal("inFullName", "fullName");
+        bindVal("inRole", "role");
+        bindVal("inPhone", "phone");
+        bindVal("inEmail", "email");
+        bindVal("inLocation", "location");
+        bindVal("inLinkedin", "linkedin");
+      },
+      applyTemplate: (val) => {
+        state.role = val;
+        const el = document.getElementById("inRole");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "2. Summary",
+      title: "Step 2: Career Objective / Professional Summary",
+      tplType: "summary",
+      tplLabel: "Choose from 50 Predefined Career Summary Templates:",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Career Objective / Summary *</label>
+            <textarea class="form-textarea" id="inSummary" placeholder="Write or pick a template above...">${esc(state.summary)}</textarea>
+          </div>
+        </div>
+      `,
+      bind: () => bindVal("inSummary", "summary"),
+      applyTemplate: (val) => {
+        state.summary = val;
+        const el = document.getElementById("inSummary");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "3. Education",
+      title: "Step 3: Educational Qualifications",
+      tplType: "education",
+      tplLabel: "Choose from 50 Predefined Education Templates:",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Degrees, Colleges, Years &amp; Marks *</label>
+            <textarea class="form-textarea" id="inEducation" placeholder="Enter your B.Tech / Degree, Inter, 10th details...">${esc(state.education)}</textarea>
+          </div>
+        </div>
+      `,
+      bind: () => bindVal("inEducation", "education"),
+      applyTemplate: (val) => {
+        state.education = val;
+        const el = document.getElementById("inEducation");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "4. Experience",
+      title: "Step 4: Work Experience / Internships",
+      tplType: "experience",
+      tplLabel: "Choose from 50 Predefined Work Experience Templates:",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Company Names, Roles, Duration &amp; Achievements *</label>
+            <textarea class="form-textarea" id="inExperience" placeholder="Enter your work experience or internship details...">${esc(state.experience)}</textarea>
+          </div>
+        </div>
+      `,
+      bind: () => bindVal("inExperience", "experience"),
+      applyTemplate: (val) => {
+        state.experience = val;
+        const el = document.getElementById("inExperience");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "5. Skills",
+      title: "Step 5: Technical & Soft Skills",
+      tplType: "skills",
+      tplLabel: "Choose from 50 Predefined Skills Templates:",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Key Skills &amp; Tools *</label>
+            <textarea class="form-textarea" id="inSkills" placeholder="List your technical, software, and interpersonal skills...">${esc(state.skills)}</textarea>
+          </div>
+        </div>
+      `,
+      bind: () => bindVal("inSkills", "skills"),
+      applyTemplate: (val) => {
+        state.skills = val;
+        const el = document.getElementById("inSkills");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "6. Projects",
+      title: "Step 6: Projects & Certifications",
+      tplType: "projects",
+      tplLabel: "Choose from 50 Predefined Project & Certification Templates:",
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Academic / Work Projects &amp; Certifications *</label>
+            <textarea class="form-textarea" id="inProjects" placeholder="Describe your key projects and certifications...">${esc(state.projects)}</textarea>
+          </div>
+        </div>
+      `,
+      bind: () => bindVal("inProjects", "projects"),
+      applyTemplate: (val) => {
+        state.projects = val;
+        const el = document.getElementById("inProjects");
+        if (el) el.value = val;
+        updatePreview();
+      }
+    },
+    {
+      pill: "7. Photo, Custom & Print",
+      title: "Step 7: Upload Photo, Add Extra Heading/Matter, Signature & Print PDF",
+      tplType: null,
+      render: () => `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>1. Upload Your Passport Photo *</label>
+            <div class="photo-upload-wrap">
+              <img id="slidePhotoPreview" class="photo-thumb" src="${state.photo}" alt="Preview" />
+              <div>
+                <input type="file" id="inPhotoFile" accept="image/*" style="color:#f8fafc;font-size:12px;" />
+                <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Supports JPG, PNG, WEBP. Automatically fits A4 header box.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>2. Extra Section Heading (Optional - e.g., Achievements / Languages)</label>
+            <input class="form-input" id="inCustomHeading" placeholder="Enter custom heading if needed..." value="${esc(state.customHeading)}" />
+          </div>
+          <div class="form-group">
+            <label>3. Your Signature Name (For Signature Box)</label>
+            <input class="form-input" id="inSignText" placeholder="e.g., Rahul Sharma" value="${esc(state.signatureText)}" />
+          </div>
+
+          <div class="form-group full">
+            <label>Extra Section Matter (Details for the Heading above)</label>
+            <textarea class="form-textarea" id="inCustomMatter" style="min-height:70px;" placeholder="Write details for your extra heading...">${esc(state.customMatter)}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>4. Place (For Declaration)</label>
+            <input class="form-input" id="inPlace" placeholder="e.g., Hyderabad" value="${esc(state.place)}" />
+          </div>
+          <div class="form-group">
+            <label>5. Date (For Declaration)</label>
+            <input class="form-input" id="inDate" placeholder="DD-MM-YYYY" value="${esc(state.date)}" />
+          </div>
+        </div>
+      `,
+      bind: () => {
+        bindVal("inCustomHeading", "customHeading");
+        bindVal("inCustomMatter", "customMatter");
+        bindVal("inSignText", "signatureText");
+        bindVal("inPlace", "place");
+        bindVal("inDate", "date");
+
+        const fileEl = document.getElementById("inPhotoFile");
+        if (fileEl) {
+          fileEl.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.photo = reader.result;
+              const thumb = document.getElementById("slidePhotoPreview");
+              if (thumb) thumb.src = state.photo;
+              updatePreview();
+              spawnParticles(window.innerWidth / 2, window.innerHeight / 2);
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+      }
+    }
+  ];
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function bindVal(id, key) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      state[key] = el.value;
+      updatePreview();
+    });
+  }
+
+  // Heavy 8D Particle Burst Effect on Slide Transitions & Clicks
+  function spawnParticles(x, y) {
+    const layer = document.getElementById("fxLayer");
+    const colors = ["#38bdf8", "#a855f7", "#f472b6", "#34d399", "#fbbf24"];
+    for (let i = 0; i < 16; i++) {
+      const dot = document.createElement("div");
+      dot.className = "fx-burst";
+      const size = 6 + Math.random() * 8;
+      const angle = (Math.PI * 2 * i) / 16;
+      const dist = 45 + Math.random() * 75;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      dot.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+      layer.appendChild(dot);
+      setTimeout(() => dot.remove(), 820);
+    }
+  }
+
+  function renderStepBar() {
+    const bar = document.getElementById("stepBar");
+    bar.innerHTML = stepConfigs.map((cfg, idx) => {
+      const cls = idx === state.step ? "step-pill active" : (idx < state.step ? "step-pill done" : "step-pill");
+      return `<button type="button" class="${cls}" data-step="${idx}">${cfg.pill}</button>`;
+    }).join("");
+
+    bar.querySelectorAll(".step-pill").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        goToStep(Number(btn.dataset.step), e.clientX, e.clientY);
+      });
+    });
+  }
+
+  function goToStep(idx, cx, cy) {
+    state.step = Math.max(0, Math.min(stepConfigs.length - 1, idx));
+    const cfg = stepConfigs[state.step];
+    const card = document.getElementById("slideCard");
+
+    // Cycle 4 heavy 3D/8D animations
+    card.classList.remove("anim-1", "anim-2", "anim-3", "anim-4");
+    void card.offsetWidth;
+    card.classList.add("anim-" + ((state.step % 4) + 1));
+
+    document.getElementById("slideTitle").textContent = cfg.title;
+    document.getElementById("slideCounter").textContent = `Slide ${state.step + 1} of ${stepConfigs.length}`;
+
+    const tplWrap = document.getElementById("tplBoxWrap");
+    const tplSelect = document.getElementById("slideTemplateSelect");
+    if (cfg.tplType) {
+      tplWrap.style.display = "block";
+      document.getElementById("tplLabel").textContent = cfg.tplLabel;
+      const items = build50Templates(cfg.tplType);
+      tplSelect.innerHTML = `<option value="">-- Click to Choose from 50 Predefined Templates --</option>` +
+        items.map((it, i) => `<option value="${i}">${esc(it.label)}</option>`).join("");
+      tplSelect.onchange = () => {
+        if (tplSelect.value === "") return;
+        const chosen = items[Number(tplSelect.value)];
+        if (chosen && cfg.applyTemplate) {
+          cfg.applyTemplate(chosen.value);
+          spawnParticles(window.innerWidth / 2, 260);
+        }
+      };
+    } else {
+      tplWrap.style.display = "none";
+    }
+
+    document.getElementById("slideFieldsArea").innerHTML = cfg.render();
+    cfg.bind();
+
+    const isLast = state.step === stepConfigs.length - 1;
+    document.getElementById("prevBtn").style.visibility = state.step === 0 ? "hidden" : "visible";
+    document.getElementById("nextBtn").style.display = isLast ? "none" : "inline-block";
+    document.getElementById("quickColorBtn").style.display = isLast ? "inline-block" : "none";
+    document.getElementById("quickBwBtn").style.display = isLast ? "inline-block" : "none";
+
+    renderStepBar();
+    spawnParticles(cx || window.innerWidth / 2, cy || 220);
+  }
+
+  function updatePreview() {
+    const cleanName = state.fullName.trim() || "YOUR FULL NAME";
+    document.getElementById("pvName").textContent = cleanName.toUpperCase();
+    document.getElementById("pvRole").textContent = state.role.trim() || "Target Job Role / Professional Title";
+
+    const p = state.phone.trim() || "+91 98765 43210";
+    const em = state.email.trim() || "yourname@email.com";
+    const loc = state.location.trim() || "Your City, India";
+    const ln = state.linkedin.trim() ? ` | LinkedIn: ${esc(state.linkedin.trim())}` : "";
+    document.getElementById("pvContact").innerHTML = `Phone: ${esc(p)} | Email: ${esc(em)}<br />Location: ${esc(loc)}${ln}`;
+
+    document.getElementById("pvPhoto").src = state.photo || DEFAULT_AVATAR;
+    document.getElementById("pvSummary").textContent = state.summary.trim() ||
+      "Results-driven professional seeking a challenging role to contribute technical expertise, problem-solving abilities, and continuous growth.";
+    document.getElementById("pvExperience").textContent = state.experience.trim() ||
+      "• Role Title – Organization Name (2023 – Present)\n  Delivered key projects, improved workflow efficiency, and collaborated across cross-functional teams.";
+    document.getElementById("pvEducation").textContent = state.education.trim() ||
+      "• Bachelor's Degree – University / College Name (Year) – Percentage / CGPA\n• Higher Secondary (10+2) – Board / College Name (Year)";
+    document.getElementById("pvSkills").textContent = state.skills.trim() ||
+      "• Technical Skills: MS Office, Data Analysis, Communication, Project Management\n• Soft Skills: Leadership, Teamwork, Time Management, Adaptability";
+    document.getElementById("pvProjects").textContent = state.projects.trim() ||
+      "• Capstone Project: Designed and implemented a practical solution improving operational accuracy.\n• Certified in Professional Excellence & Digital Productivity.";
+
+    // Custom Optional Section
+    const customSec = document.getElementById("pvCustomSec");
+    if (state.customHeading.trim() || state.customMatter.trim()) {
+      customSec.style.display = "block";
+      document.getElementById("pvCustomHeading").textContent = state.customHeading.trim() || "Additional Details";
+      document.getElementById("pvCustomMatter").textContent = state.customMatter.trim();
+    } else {
+      customSec.style.display = "none";
+    }
+
+    // Place, Date & User Signature
+    document.getElementById("pvPlace").textContent = state.place.trim() || state.location.trim() || "Your City";
+    document.getElementById("pvDate").textContent = state.date.trim() || new Date().toLocaleDateString("en-GB").replace(/\//g, "-");
+    const sigDisplay = state.signatureText.trim() || state.fullName.trim() || "Your Signature";
+    document.getElementById("pvSignScript").textContent = sigDisplay;
+    document.getElementById("pvSignName").textContent = `(${cleanName.toUpperCase()})`;
+  }
+
+  // Generate Dynamic Filename: User_Name_ddmmyyyy:HH:MM:SS
+  function buildUserFileName() {
+    const rawName = (state.fullName.trim() || "Candidate_Resume").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const ddmmyyyy = `${pad(now.getDate())}${pad(now.getMonth() + 1)}${now.getFullYear()}`;
+    const hhmmss = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    return `${rawName}_${ddmmyyyy}:${hhmmss}`;
+  }
+
+  let pendingBwMode = false;
+  function openPdfDialog(isBw) {
+    pendingBwMode = isBw;
+    const fname = buildUserFileName();
+    document.title = fname;
+    document.getElementById("modalFileName").textContent = fname;
+    document.getElementById("saveModal").classList.add("open");
+  }
+
+  document.getElementById("confirmPrintBtn").addEventListener("click", () => {
+    document.getElementById("saveModal").classList.remove("open");
+    if (pendingBwMode) {
+      document.body.classList.add("bw-mode");
+    } else {
+      document.body.classList.remove("bw-mode");
+    }
+    setTimeout(() => {
+      window.print();
+      document.body.classList.remove("bw-mode");
+      document.title = "Create Your Resume | Sureshkumar Avula 8D Studio";
+    }, 150);
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    document.getElementById("saveModal").classList.remove("open");
+  });
+
+  // Button Events
+  document.getElementById("prevBtn").addEventListener("click", (e) => goToStep(state.step - 1, e.clientX, e.clientY));
+  document.getElementById("nextBtn").addEventListener("click", (e) => goToStep(state.step + 1, e.clientX, e.clientY));
+
+  document.getElementById("quickColorBtn").addEventListener("click", () => openPdfDialog(false));
+  document.getElementById("quickBwBtn").addEventListener("click", () => openPdfDialog(true));
+  document.getElementById("bottomColorPdf").addEventListener("click", () => openPdfDialog(false));
+  document.getElementById("bottomBwPdf").addEventListener("click", () => openPdfDialog(true));
+
+  document.getElementById("accentColorInput").addEventListener("input", (e) => {
+    document.documentElement.style.setProperty("--accent", e.target.value);
+  });
+
+  document.getElementById("fontPicker").addEventListener("change", (e) => {
+    document.documentElement.style.setProperty("--font", e.target.value);
+  });
+
+  // Initialize
+  updatePreview();
+  goToStep(0);
+})();
+</script>
+</body>
+</html>
